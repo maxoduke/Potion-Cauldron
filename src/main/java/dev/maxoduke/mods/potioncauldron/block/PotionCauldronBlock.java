@@ -43,6 +43,9 @@ public class PotionCauldronBlock extends LayeredCauldronBlock implements EntityB
     @Override
     protected void receiveStalactiteDrip(@NotNull BlockState state, @NotNull Level level, @NotNull BlockPos pos,
             @NotNull Fluid fluid) {
+        PotionCauldron.LOG.info(
+                "allowFillingWithWaterDrips = {}",
+                PotionCauldron.CONFIG_MANAGER.serverConfig().shouldAllowFillingWithWaterDrips());
         if (PotionCauldron.CONFIG_MANAGER.serverConfig().shouldAllowFillingWithWaterDrips())
             super.receiveStalactiteDrip(state, level, pos, fluid);
     }

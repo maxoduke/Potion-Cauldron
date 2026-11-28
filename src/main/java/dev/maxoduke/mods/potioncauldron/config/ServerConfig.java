@@ -7,7 +7,6 @@ import dev.maxoduke.mods.potioncauldron.PotionCauldron;
 import dev.maxoduke.mods.potioncauldron.config.exceptions.ConfigNotFoundException;
 import dev.maxoduke.mods.potioncauldron.config.exceptions.InvalidConfigException;
 import dev.maxoduke.mods.potioncauldron.networking.payloads.ClientConfigPayload;
-import net.minecraft.core.registries.Registries;
 import net.neoforged.fml.loading.FMLPaths;
 
 import org.jetbrains.annotations.NotNull;
@@ -330,6 +329,7 @@ public class ServerConfig implements IConfig {
 
         config.evaporatePotionWhenMixed = true;
         config.allowMergingPotions = true;
+        config.allowFillingWithWaterDrips = true;
 
         config.applyPotionEffectsToEntitiesInside = false;
 
