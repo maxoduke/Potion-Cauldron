@@ -16,11 +16,13 @@
 <img alt="fabric" height="56" src="https://cdn.jsdelivr.net/npm/@intergrav/devins-badges@3/assets/cozy/supported/fabric_vector.svg">
 <img alt="quilt" height="56" src="https://cdn.jsdelivr.net/npm/@intergrav/devins-badges@3/assets/cozy/supported/quilt_vector.svg">
 <img alt="forge" height="56" src="https://cdn.jsdelivr.net/npm/@intergrav/devins-badges@3/assets/cozy/supported/forge_vector.svg">
+<img alt="neoforge" height="56" src="https://cdn.jsdelivr.net/npm/@intergrav/devins-badges@3/assets/cozy/supported/neoforge_vector.svg">
 
 ### Requirements
 - **Fabric:** <a target="_blank" href="https://modrinth.com/mod/fabric-api">Fabric API</a> (Optionally <a target="_blank" href="https://modrinth.com/mod/modmenu">Mod Menu</a> for config GUI)
 - **Quilt:** <a target="_blank" href="https://modrinth.com/mod/qsl">QFAPI</a> (Optionally <a target="_blank" href="https://modrinth.com/mod/modmenu">Mod Menu</a> for config GUI)
 - **Forge:** none
+- **NeoForge:** none
 
 ### Installation
 - Download the appropriate JAR from either <a target="_blank" href="https://modrinth.com/mod/potion-cauldron">Modrinth</a> or <a target="_blank" href="https://curseforge.com/minecraft/mc-mods/potion-cauldron">CurseForge</a> and put it in **_.minecraft/mods_** folder.
