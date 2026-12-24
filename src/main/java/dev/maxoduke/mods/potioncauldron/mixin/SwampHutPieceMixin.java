@@ -23,9 +23,11 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
 import java.util.Optional;
 
+@SuppressWarnings("unused")
 @Mixin(SwampHutPiece.class)
 public class SwampHutPieceMixin
 {
+    @SuppressWarnings("DataFlowIssue")
     @Inject(method = "postProcess", at = @At("TAIL"))
     public void postProcess(WorldGenLevel level, StructureManager structureManager, ChunkGenerator generator, RandomSource random, BoundingBox chunkBB, ChunkPos chunkPos, BlockPos referencePos, CallbackInfo callbackInfo)
     {

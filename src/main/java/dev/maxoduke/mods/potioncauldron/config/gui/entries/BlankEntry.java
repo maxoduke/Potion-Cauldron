@@ -21,14 +21,14 @@ public class BlankEntry extends ConfigList.Entry
     }
 
     @Override
-    public void extractContent(@NotNull GuiGraphicsExtractor guiGraphics, int mouseX, int mouseY, boolean bl, float partialTick)
+    public void extractContent(@NotNull GuiGraphicsExtractor guiGraphics, boolean hovered)
     {
         final int left = super.getX();
         final int top = super.getY();
 
         emptyWidget.setX(left);
         emptyWidget.setY(top);
-        emptyWidget.extractRenderState(guiGraphics, mouseX, mouseY, partialTick);
+        emptyWidget.extractRenderState(guiGraphics);
     }
 
     @NotNull

@@ -3,7 +3,7 @@ package dev.maxoduke.mods.potioncauldron.block;
 import dev.maxoduke.mods.potioncauldron.PotionCauldron;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Holder;
-import net.minecraft.core.HolderLookup;
+import net.minecraft.core.HolderGetter;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.protocol.Packet;
@@ -19,6 +19,7 @@ import net.minecraft.world.level.storage.ValueInput;
 import net.minecraft.world.level.storage.ValueOutput;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
+import org.jspecify.annotations.NonNull;
 
 import java.util.Optional;
 
@@ -87,9 +88,8 @@ public class PotionCauldronBlockEntity extends BlockEntity
     }
 
     @Override
-    @NotNull
-    public CompoundTag getUpdateTag(HolderLookup.@NotNull Provider provider)
+    public @NonNull CompoundTag getUpdateTag(HolderGetter.@NonNull Provider registries)
     {
-        return saveWithFullMetadata(provider);
+        return saveWithFullMetadata(registries);
     }
 }

@@ -34,18 +34,18 @@ public class EditboxEntry extends ConfigList.Entry
     }
 
     @Override
-    public void extractContent(@NotNull GuiGraphicsExtractor guiGraphics, int mouseX, int mouseY, boolean bl, float partialTick)
+    public void extractContent(@NotNull GuiGraphicsExtractor guiGraphics, boolean hovered)
     {
         final int left = super.getX();
         final int top = super.getY();
 
         name.setX(left + leftIndent);
         name.setY(top);
-        name.extractRenderState(guiGraphics, mouseX, mouseY, partialTick);
+        name.extractRenderState(guiGraphics);
 
         value.setX(left + 269);
         value.setY(top);
-        value.extractRenderState(guiGraphics, mouseX, mouseY, partialTick);
+        value.extractRenderState(guiGraphics);
     }
 
     @NotNull

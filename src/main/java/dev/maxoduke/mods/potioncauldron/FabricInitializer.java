@@ -16,8 +16,12 @@ import net.fabricmc.fabric.api.command.v2.CommandRegistrationCallback;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerLifecycleEvents;
 import net.fabricmc.fabric.api.networking.v1.PayloadTypeRegistry;
 import net.fabricmc.fabric.api.networking.v1.ServerPlayConnectionEvents;
+import net.minecraft.client.core.registries.BuiltInClientRegistries;
+import net.minecraft.client.renderer.blockentity.BlockEntityRendererProvider;
 import net.minecraft.client.renderer.blockentity.BlockEntityRenderers;
+import net.minecraft.core.WritableRegistry;
 
+@SuppressWarnings("unused")
 public class FabricInitializer implements ModInitializer, ClientModInitializer
 {
     public void onInitialize()
@@ -34,7 +38,11 @@ public class FabricInitializer implements ModInitializer, ClientModInitializer
     @Environment(EnvType.CLIENT)
     public void onInitializeClient()
     {
-        BlockEntityRenderers.register(PotionCauldron.BLOCK_ENTITY, PotionCauldronBlockEntityRenderer::new);
+        BlockEntityRenderers.register(
+            (WritableRegistry<BlockEntityRendererProvider<?,?>>) BuiltInClientRegistries.BLOCK_ENTITY_RENDERER,
+            PotionCauldron.BLOCK_ENTITY,
+            PotionCauldronBlockEntityRenderer::new
+        );
 
         ClientPlayNetworking.registerGlobalReceiver(ClientConfigPayload.TYPE, (payload, ignoredContext) -> ClientNetworking.receiveConfigFromServer(payload));
         ClientPlayNetworking.registerGlobalReceiver(ParticlePayload.TYPE, (payload, ignoredContext) -> ClientNetworking.receiveParticlesFromServer(payload));

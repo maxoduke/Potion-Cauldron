@@ -28,18 +28,18 @@ public class OnOffButtonEntry extends ConfigList.Entry
     }
 
     @Override
-    public void extractContent(@NotNull GuiGraphicsExtractor guiGraphics, int mouseX, int mouseY, boolean bl, float partialTick)
+    public void extractContent(@NotNull GuiGraphicsExtractor guiGraphics, boolean hovered)
     {
         final int left = super.getX();
         final int top = super.getY();
 
         label.setX(left);
         label.setY(top);
-        label.extractRenderState(guiGraphics, mouseX, mouseY, partialTick);
+        label.extractRenderState(guiGraphics);
 
         cycleButton.setX(left + 267);
         cycleButton.setY(top);
-        cycleButton.extractRenderState(guiGraphics, mouseX, mouseY, partialTick);
+        cycleButton.extractRenderState(guiGraphics);
     }
 
     @Override
