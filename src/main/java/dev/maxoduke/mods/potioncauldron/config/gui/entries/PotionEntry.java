@@ -44,22 +44,22 @@ public class PotionEntry extends ConfigList.Entry
     }
 
     @Override
-    public void extractContent(@NotNull GuiGraphicsExtractor guiGraphics, int mouseX, int mouseY, boolean bl, float partialTick)
+    public void extractContent(@NotNull GuiGraphicsExtractor guiGraphics, boolean hovered)
     {
         final int left = super.getX();
         final int top = super.getY();
 
         potionNameWidget.setX(left + 4 + leftIndent);
         potionNameWidget.setY(top);
-        potionNameWidget.extractRenderState(guiGraphics, mouseX, mouseY, partialTick);
+        potionNameWidget.extractRenderState(guiGraphics);
 
         potionChanceWidget.setX(left + 189 + leftIndent);
         potionChanceWidget.setY(top);
-        potionChanceWidget.extractRenderState(guiGraphics, mouseX, mouseY, partialTick);
+        potionChanceWidget.extractRenderState(guiGraphics);
 
         removeButton.setX(left + 228 + leftIndent);
         removeButton.setY(top);
-        removeButton.extractRenderState(guiGraphics, mouseX, mouseY, partialTick);
+        removeButton.extractRenderState(guiGraphics);
     }
 
     @NotNull

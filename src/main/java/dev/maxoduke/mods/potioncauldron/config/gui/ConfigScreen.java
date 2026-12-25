@@ -83,19 +83,19 @@ public class ConfigScreen extends Screen
     }
 
     @Override
-    public void extractRenderState(@NotNull GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTick)
+    public void extractRenderState(@NotNull GuiGraphicsExtractor graphics)
     {
-        super.extractRenderState(graphics, mouseX, mouseY, partialTick);
+        super.extractRenderState(graphics);
 
         graphics.centeredText(font, TITLE, width / 2, 20, 0xFFFFFF);
 
-        title.extractRenderState(graphics, mouseX, mouseY, partialTick);
-        noticeIcon.extractRenderState(graphics, mouseX, mouseY, partialTick);
+        title.extractRenderState(graphics);
+        noticeIcon.extractRenderState(graphics);
 
-        configList.extractRenderState(graphics, mouseX, mouseY, partialTick);
-        saveButton.extractRenderState(graphics, mouseX, mouseY, partialTick);
-        resetButton.extractRenderState(graphics, mouseX, mouseY, partialTick);
-        cancelButton.extractRenderState(graphics, mouseX, mouseY, partialTick);
+        configList.extractRenderState(graphics);
+        saveButton.extractRenderState(graphics);
+        resetButton.extractRenderState(graphics);
+        cancelButton.extractRenderState(graphics);
     }
 
     private void saveButtonClicked(Button ignored)

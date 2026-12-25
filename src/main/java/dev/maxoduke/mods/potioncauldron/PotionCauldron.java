@@ -7,6 +7,9 @@ import dev.maxoduke.mods.potioncauldron.config.gui.ConfigScreen;
 import dev.maxoduke.mods.potioncauldron.networking.ClientNetworking;
 import dev.maxoduke.mods.potioncauldron.networking.NetworkHandler;
 import dev.maxoduke.mods.potioncauldron.networking.ServerNetworking;
+import net.minecraft.client.core.registries.ClientRegistries;
+import net.minecraft.client.renderer.blockentity.BlockEntityRendererProvider;
+import net.minecraft.client.renderer.blockentity.state.BlockEntityRenderState;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.resources.Identifier;
@@ -15,12 +18,12 @@ import net.minecraft.sounds.SoundEvent;
 import net.minecraft.world.level.biome.Biome;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.client.ConfigScreenHandler;
 import net.minecraftforge.client.event.ClientPlayerNetworkEvent;
-import net.minecraftforge.client.event.EntityRenderersEvent;
 import net.minecraftforge.event.RegisterCommandsEvent;
 import net.minecraftforge.event.entity.player.PlayerEvent;
 import net.minecraftforge.event.server.ServerStartingEvent;
@@ -32,6 +35,7 @@ import net.minecraftforge.fml.event.lifecycle.FMLClientSetupEvent;
 import net.minecraftforge.fml.javafmlmod.FMLJavaModLoadingContext;
 import net.minecraftforge.registries.DeferredRegister;
 import net.minecraftforge.registries.ForgeRegistries;
+import net.minecraftforge.registries.RegisterEvent;
 import net.minecraftforge.registries.RegistryObject;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
@@ -97,7 +101,6 @@ public class PotionCauldron
         BLOCK_ENTITIES.register(modBusGroup);
         SOUND_EVENTS.register(modBusGroup);
 
-        EntityRenderersEvent.RegisterRenderers.BUS.addListener(this::registerBlockEntityRenderers);
         RegisterCommandsEvent.BUS.addListener(this::registerCommands);
         ServerStartingEvent.BUS.addListener(this::serverStarting);
         ServerStoppingEvent.BUS.addListener(this::serverStopping);
@@ -115,6 +118,16 @@ public class PotionCauldron
                 () -> new ConfigScreenHandler.ConfigScreenFactory((mc, screen) -> ConfigScreen.create(screen))
             );
         }
+
+        @SubscribeEvent
+        public static void registerBlockEntityRenderers(RegisterEvent event)
+        {
+            event.register(ClientRegistries.BLOCK_ENTITY_RENDERER, helper -> registerRenderer(
+                helper,
+                PotionCauldron.BLOCK_ENTITY.getId(),
+                PotionCauldronBlockEntityRenderer::new
+            ));
+        }
     }
 
     @Mod.EventBusSubscriber(modid = PotionCauldron.MOD_ID, bus = Mod.EventBusSubscriber.Bus.FORGE, value = Dist.CLIENT)
@@ -125,12 +138,6 @@ public class PotionCauldron
         {
             ClientNetworking.clientDisconnected();
         }
-    }
-
-    @SubscribeEvent
-    public void registerBlockEntityRenderers(EntityRenderersEvent.RegisterRenderers event)
-    {
-        event.registerBlockEntityRenderer(PotionCauldron.BLOCK_ENTITY.get(), PotionCauldronBlockEntityRenderer::new);
     }
 
     @SubscribeEvent
@@ -156,5 +163,14 @@ public class PotionCauldron
     {
         ServerPlayer player = (ServerPlayer) event.getEntity();
         ServerNetworking.sendConfigToClient(player);
+    }
+
+    private static <T extends BlockEntity, S extends BlockEntityRenderState> void registerRenderer(
+        RegisterEvent.RegisterHelper<BlockEntityRendererProvider<?, ?>> helper,
+        Identifier id,
+        BlockEntityRendererProvider<T, S> provider
+    )
+    {
+        helper.register(id, provider);
     }
 }

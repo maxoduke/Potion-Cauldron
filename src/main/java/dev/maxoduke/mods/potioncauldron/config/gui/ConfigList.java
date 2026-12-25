@@ -7,9 +7,9 @@ import dev.maxoduke.mods.potioncauldron.util.ProbabilityUtils;
 import net.minecraft.ChatFormatting;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Font;
+import net.minecraft.client.gui.components.AbstractCycleButton;
 import net.minecraft.client.gui.components.Button;
 import net.minecraft.client.gui.components.ContainerObjectSelectionList;
-import net.minecraft.client.gui.components.CycleButton;
 import net.minecraft.core.Holder;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.network.chat.Component;
@@ -90,7 +90,7 @@ public class ConfigList extends ContainerObjectSelectionList<ConfigList.@NotNull
 
         addEntry(new OnOffButtonEntry(font, EVAPORATE_POTION_WHEN_MIXED, evaporatePotionWhenMixed, this::toggleEvaporatePotionWhenMixed));
         addEntry(new OnOffButtonEntry(font, ALLOW_MERGING_POTIONS, allowMergingPotions, this::toggleAllowMergingPotions));
-//
+
         addEntry(new OnOffButtonEntry(font, APPLY_POTION_EFFECTS, applyPotionEffects, this::toggleApplyPotionEffects));
         addEntry(new OnOffButtonEntry(font, ALLOW_FILLING_WITH_WATER_DRIPS, allowFillingWithWaterDrips, this::toggleAllowFillingWithWaterDrips));
 
@@ -153,31 +153,31 @@ public class ConfigList extends ContainerObjectSelectionList<ConfigList.@NotNull
         return maxTippedArrowsPerLevelLabelEntry.isValid() && potionTypesLabelEntry.isValid() && potionLevelsLabelEntry.isValid();
     }
 
-    public void toggleEvaporatePotionWhenMixed(CycleButton<Boolean> ignored, boolean newValue)
+    public void toggleEvaporatePotionWhenMixed(AbstractCycleButton<Boolean> ignored, boolean newValue)
     {
         config.setEvaporatePotionWhenMixed(newValue);
         onChange.run();
     }
 
-    public void toggleAllowMergingPotions(CycleButton<Boolean> ignored, boolean newValue)
+    public void toggleAllowMergingPotions(AbstractCycleButton<Boolean> ignored, boolean newValue)
     {
         config.setAllowMergingPotions(newValue);
         onChange.run();
     }
 
-    public void toggleApplyPotionEffects(CycleButton<Boolean> ignored, boolean newValue)
+    public void toggleApplyPotionEffects(AbstractCycleButton<Boolean> ignored, boolean newValue)
     {
         config.setApplyPotionEffectsToEntitiesInside(newValue);
         onChange.run();
     }
 
-    public void toggleAllowFillingWithWaterDrips(CycleButton<Boolean> ignored, boolean newValue)
+    public void toggleAllowFillingWithWaterDrips(AbstractCycleButton<Boolean> ignored, boolean newValue)
     {
         config.setAllowFillingWithWaterDrips(newValue);
         onChange.run();
     }
 
-    public void toggleAllowCreatingTippedArrows(CycleButton<Boolean> ignored, boolean newValue)
+    public void toggleAllowCreatingTippedArrows(AbstractCycleButton<Boolean> ignored, boolean newValue)
     {
         config.setAllowCreatingTippedArrows(newValue);
 
@@ -188,7 +188,7 @@ public class ConfigList extends ContainerObjectSelectionList<ConfigList.@NotNull
         onChange.run();
     }
 
-    public void toggleGenerateInSwampHuts(CycleButton<Boolean> ignored, boolean newValue)
+    public void toggleGenerateInSwampHuts(AbstractCycleButton<Boolean> ignored, boolean newValue)
     {
         config.setGenerateInSwampHuts(newValue);
 

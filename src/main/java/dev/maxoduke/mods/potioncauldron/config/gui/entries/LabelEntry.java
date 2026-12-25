@@ -31,20 +31,20 @@ public class LabelEntry extends ConfigList.Entry
     }
 
     @Override
-    public void extractContent(@NotNull GuiGraphicsExtractor guiGraphics, int mouseX, int mouseY, boolean bl, float partialTick)
+    public void extractContent(@NotNull GuiGraphicsExtractor guiGraphics, boolean hovered)
     {
         final int left = super.getX();
         final int top = super.getY();
 
         label.setX(left + leftIndent);
         label.setY(top);
-        label.extractRenderState(guiGraphics, mouseX, mouseY, partialTick);
+        label.extractRenderState(guiGraphics);
 
         if (hasError)
         {
             errorIcon.setX(left + 306);
             errorIcon.setY(top + 5);
-            errorIcon.extractRenderState(guiGraphics, mouseX, mouseY, partialTick);
+            errorIcon.extractRenderState(guiGraphics);
         }
     }
 

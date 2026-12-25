@@ -152,21 +152,25 @@ public class PotionCauldronBlock extends AbstractCauldronBlock implements Entity
         if (potion.hasInstantEffects())
             return;
 
+        boolean alreadyLowered = false;
         for (var potionEffect : potion.getEffects())
         {
-            Holder<MobEffect> effect = potionEffect.getEffect();
-            if (livingEntity.hasEffect(effect))
-                continue;
-
             int duration = potionEffect.getDuration();
+            Holder<MobEffect> effect = potionEffect.getEffect();
+            MobEffectInstance effectInstance = new MobEffectInstance(potionEffect.getEffect(), duration, potionEffect.getAmplifier());
+
+            if (livingEntity.hasEffect(effect) || !livingEntity.canBeAffected(effectInstance))
+                continue;
 
             boolean isPlayer = livingEntity instanceof ServerPlayer;
             boolean isPlayerAndCreative = isPlayer && ((ServerPlayer) livingEntity).isCreative();
 
-            if (!isPlayer || !isPlayerAndCreative)
+            if ((!isPlayer || !isPlayerAndCreative) && !alreadyLowered)
+            {
                 lowerFillLevel(level.getBlockState(blockPos), level, blockPos);
+                alreadyLowered = true;
+            }
 
-            MobEffectInstance effectInstance = new MobEffectInstance(potionEffect.getEffect(), duration, potionEffect.getAmplifier());
             livingEntity.addEffect(effectInstance);
         }
     }

@@ -311,11 +311,12 @@ public class ServerConfig implements IConfig
         config.level3Chance = 0.2;
 
         config._potionChances.put("minecraft:fire_resistance", 0.05);
+        config._potionChances.put("minecraft:freezing", 0.1);
         config._potionChances.put("minecraft:slowness", 0.1);
         config._potionChances.put("minecraft:weakness", 0.1);
         config._potionChances.put("minecraft:strength", 0.1);
         config._potionChances.put("minecraft:water_breathing", 0.1);
-        config._potionChances.put("minecraft:swiftness", 0.15);
+        config._potionChances.put("minecraft:swiftness", 0.05);
         config._potionChances.put("minecraft:healing", 0.2);
         config._potionChances.put("minecraft:poison", 0.2);
 

@@ -30,18 +30,18 @@ public class AddPotionColumnTitlesEntry extends ConfigList.Entry
     }
 
     @Override
-    public void extractContent(@NotNull GuiGraphicsExtractor guiGraphics, int mouseX, int mouseY, boolean bl, float partialTick)
+    public void extractContent(@NotNull GuiGraphicsExtractor guiGraphics, boolean hovered)
     {
         final int left = super.getX();
         final int top = super.getY();
 
         potionName.setX(left + leftIndent);
         potionName.setY(top);
-        potionName.extractRenderState(guiGraphics, mouseX, mouseY, partialTick);
+        potionName.extractRenderState(guiGraphics);
 
         percentage.setX(left + 185 + leftIndent);
         percentage.setY(top);
-        percentage.extractRenderState(guiGraphics, mouseX, mouseY, partialTick);
+        percentage.extractRenderState(guiGraphics);
     }
 
     @NotNull
